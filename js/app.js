@@ -6,7 +6,7 @@
   const isMobile = () => window.matchMedia("(max-width: 760px)").matches;
 
   // ------------------------------------------------------------------ peta & basemap
-  const map = L.map("map", { zoomControl: false, minZoom: 10, maxZoom: 19 }).setView([-7.275, 112.72], 12);
+  const map = L.map("map", { zoomControl: false, minZoom: 10, maxZoom: 19, zoomSnap: 0.25 }).setView([-7.275, 112.72], 12);
   window.peta = map;  // akses dari console browser (debug)
   L.control.zoom({ position: "topright" }).addTo(map);
   L.control.scale({ imperial: false, position: "bottomright" }).addTo(map);
@@ -212,5 +212,7 @@
   btn.addEventListener("click", () => togglePanel());
   if (isMobile()) togglePanel(false);
 
-  map.fitBounds(kecLayer.getBounds(), { padding: [10, 10] });
+  const fitKota = () => map.fitBounds(kecLayer.getBounds(), { padding: [10, 10] });
+  fitKota();
+  setTimeout(() => { map.invalidateSize(); fitKota(); }, 260);   // setelah panel (HP) selesai menutup
 })();
