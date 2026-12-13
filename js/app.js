@@ -15,14 +15,14 @@
   map.createPane("kdePane").style.zIndex = 370;
 
   const basemaps = {
-    "Carto Light": L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>', subdomains: "abcd", maxZoom: 19 }),
+    "Esri Light Gray": L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
+      attribution: "Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ", maxNativeZoom: 16, maxZoom: 19 }),
     "OpenStreetMap": L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors', maxZoom: 19 }),
     "Citra Satelit (Esri)": L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
       attribution: "Tiles &copy; Esri, Maxar, Earthstar Geographics", maxZoom: 19 }),
   };
-  basemaps["Carto Light"].addTo(map);
+  basemaps["Esri Light Gray"].addTo(map);
   L.control.layers(basemaps, null, { position: "topright", collapsed: true }).addTo(map);
 
   // ------------------------------------------------------------------ kecamatan (tematik)
